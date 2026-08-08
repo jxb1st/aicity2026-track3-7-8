@@ -1,0 +1,30 @@
+# data, models, run artifacts — never commit
+data/
+models/
+outputs/
+wandb/
+slurm_logs/
+configs/env.sh
+scripts/cluster_env.sh
+
+# large binaries
+*.mp4
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.bin
+*.tar
+*.tar.gz
+*.zip
+
+# FETV test-subset class-count file (not shipped)
+**/eval_subset_50.json
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+.env

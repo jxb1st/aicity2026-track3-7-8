@@ -1,0 +1,25 @@
+# AI City 2026 Track 3 VLM system — Python dependencies.
+# Developed on 8xH200, CUDA 12.4. Install torch from the cu124 wheel index and flash-attn
+# with --no-build-isolation on a GPU node (versions below are the known-good combination):
+#
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
+#   pip install flash-attn==2.7.4.post1 --no-build-isolation --no-cache-dir
+#
+# torch / torchvision / torchaudio        # from cu124 index (not pinned here)
+# flash-attn==2.7.4.post1                  # no-build-isolation
+
+# --- training / inference ---
+ms-swift==4.2.3
+transformers
+deepspeed
+decord
+vllm
+wandb
+
+# --- fusion / scoring ---
+numpy
+pandas
+scipy
+scikit-learn
+sentence-transformers      # PSI Open-QA cue-F1 + MBR medoid fusion (all-MiniLM-L6-v2)
+bert-score                 # required by the official TAR evaluate.py (free-text tasks)
