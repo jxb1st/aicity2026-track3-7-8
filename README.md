@@ -21,11 +21,12 @@ paper.
 | Board | Metric | Baseline | Ours | Note |
 |---|---|---|---|---|
 | **PSI-VQA** | Final ×100 | 59.68 | **66.78** | Rank 1. Clean; public train data only. |
-| **TAR** | 9-task mean | — | ~0.577 | In-domain; mid-field (top team ~0.624). |
+| **TAR** | 9-task mean | — | **~0.6144** | In-domain; agentic per-task pipeline (see [`tar/`](tar/)). |
 | **FETV** | Final | 0.4175 | **0.4908** | Rank 1 |
 
-TAR and PSI train from public data (`src/` + `scripts/`); the FETV pipeline is under
-[`fetv/`](fetv/).
+All from public training data + test-time techniques. The strong **TAR** system is the agentic
+per-task pipeline in [`tar/`](tar/); PSI uses [`src/`](src/) + [`scripts/`](scripts/); the FETV
+pipeline is under [`fetv/`](fetv/).
 
 ## Pretrained checkpoints
 
@@ -38,9 +39,12 @@ LoRA adapters are on the Hugging Face Hub:
 | `psi_qwen3vl32` | `Qwen/Qwen3-VL-32B-Instruct` | PSI (Track 8) | 70.5 |
 | `psi_cosmos3nano` | `Cosmos3-Nano-VLM` | PSI (Track 8) | 72.45 |
 | `psi_unified_qwen3vl32` | `Qwen/Qwen3-VL-32B-Instruct` | Unified TAR+PSI | 66.23 |
-| `tar_qwen3vl32` | `Qwen/Qwen3-VL-32B-Instruct` | TAR (Track 3) | — |
-| `tar_cosmos7b` | `nvidia/Cosmos-Reason1-7B` | TAR (Track 3) | 0.597 |
+| `tar_qwen3vl8b_generalist` | `Qwen/Qwen3-VL-8B-Instruct` | TAR (Track 3) | pipeline ~0.6144 |
+| `tar_qwen3vl8b_temporal` | `Qwen/Qwen3-VL-8B-Instruct` | TAR (Track 3) | temporal specialist |
+| `tar_qwen3vl8b_mcq` | `Qwen/Qwen3-VL-8B-Instruct` | TAR (Track 3) | MCQ specialist |
 | `fetv_qwen3vl32_pseudo` | `Qwen/Qwen3-VL-32B-Instruct` | FETV (Track 7) | — |
+
+The `tar_qwen3vl8b_*` specialists stack on the merged generalist — see [`tar/README.md`](tar/README.md).
 
 Each is a PEFT LoRA adapter; load it on top of its base model and point `ADAPTER=` in the
 inference scripts at the downloaded adapter directory.
@@ -49,7 +53,7 @@ inference scripts at the downloaded adapter directory.
 
 ```
 aicity2026/
-├── src/                     # reproducible core (TAR + PSI)
+├── src/                     # shared core: PSI pipeline + baseline TAR (strong TAR is in tar/)
 │   ├── convert_taovl.py         tao-vl-reason JSON -> ms-swift SFT jsonl + val/test manifests
 │   ├── split_jsonl.py           round-robin shard util for data-parallel inference
 │   ├── infer_vllm.py            vLLM n-sampling inference (self-consistency / best-of-N)
@@ -67,6 +71,7 @@ aicity2026/
 │   └── infer.slurm              generic 8-GPU sharded inference
 ├── configs/env.example.sh   # data/model env vars the Python reads
 ├── docs/                    # methods.md, results.md
+├── tar/                     # TAR (Track 3) agentic per-task pipeline (~0.6144) + its README
 └── fetv/                    # FETV (Track 7) pipeline (see its README)
 ```
 

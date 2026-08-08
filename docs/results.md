@@ -19,10 +19,10 @@ ensemble ≈ 76.6.
 
 | Metric | Value | Note |
 |---|---|---|
-| 9-task mean (our LB entry, ckpt-646) | 0.5766 | Qwen3-VL-32B LoRA |
-| 9-task mean (top team) | 0.6237 | reference |
+| 9-task mean (agentic per-task pipeline) | **~0.6144** | Cosmos3-Super + Qwen3-VL-8B specialists; see [`../tar/`](../tar/) |
 
-In-domain board; our entry is mid-field. Reproducible (public train data + official scorer).
+Public training data + test-time techniques (BoN, BERTScore centroid, logprob optscore, per-task
+specialists). The full pipeline and reproduction are documented in [`../tar/README.md`](../tar/README.md).
 
 ## FETV (Track 7)
 
