@@ -20,9 +20,9 @@ from scipy.optimize import linear_sum_assignment
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fetv_pipeline import _parse_json, _user_content, _snap, _norm_time, ENUMS, DEFAULTS, HARD_DATE
 
-# Violation-type class counts (eval_subset_50.json); see fetv/README.md. Env-driven, so this repo
-# has no hardcoded local path.
-SCORED_CFG = os.environ.get("AICITY_FETV_EVAL_SUBSET", "./data/fetv/eval_subset_50.json")
+# Violation-type class counts from eval_subset_50.json (shipped next to this file).
+SCORED_CFG = os.environ.get("AICITY_FETV_EVAL_SUBSET",
+                            os.path.join(os.path.dirname(os.path.abspath(__file__)), "eval_subset_50.json"))
 VOTE_FIELDS = ["answer_violator_type", "answer_color", "answer_initial_position",
                "answer_final_position", "answer_initial_lane", "answer_final_lane"]
 CAM_FIELDS = ["answer_weather", "answer_intersection_type", "answer_light"]

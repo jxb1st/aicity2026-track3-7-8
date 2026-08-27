@@ -18,8 +18,6 @@ scripts/cluster_env.sh
 *.tar.gz
 *.zip
 
-# FETV test-subset class-count file (not shipped)
-**/eval_subset_50.json
 
 # python
 __pycache__/

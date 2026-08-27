@@ -26,6 +26,6 @@ export FPS="${FPS:-2}"
 export VIDEO_MAX_PIXELS_INFER="${VIDEO_MAX_PIXELS_INFER:-282240}"
 
 # --- FETV (Track 7) pipeline (see fetv/README.md) ---
-# AICITY_FETV_EVAL_SUBSET is the violation_type class-count file (eval_subset_50.json); not shipped.
+# AICITY_FETV_EVAL_SUBSET is the eval-subset manifest (eval_subset_50.json), shipped under fetv/.
 export AICITY_FETV_CLIPS="${AICITY_FETV_CLIPS:-$AICITY_DATA_ROOT/fetv/FETV_public_clips}"
 export AICITY_FETV_EVAL_SUBSET="${AICITY_FETV_EVAL_SUBSET:-$AICITY_DATA_ROOT/fetv/eval_subset_50.json}"

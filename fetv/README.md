@@ -19,8 +19,8 @@ Zero-shot structured-VLM pipeline for the FETV leaderboard, plus the post-proces
 ## Inputs
 
 - `AICITY_FETV_CLIPS` — the FETV clips.
-- `AICITY_FETV_EVAL_SUBSET` — `eval_subset_50.json`, the per-class `violation_type` counts for the
-  scored subset, used by the Hungarian assignment. Not shipped in this repo.
+- `AICITY_FETV_EVAL_SUBSET` — `eval_subset_50.json` (shipped in this folder), used by the Hungarian
+  assignment; defaults to the copy next to the code.
 
 Intermediate files (`scored100_infer.jsonl`, ksample shards, `submissions/fetv_submission.json`) are
 produced by the run steps and not shipped.
